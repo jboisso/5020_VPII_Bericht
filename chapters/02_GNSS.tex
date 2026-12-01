@@ -61,7 +61,7 @@ werden deren Basislinien zur nächstgelegenen \acrshort{agnes}-Station Hasliberg
 rund 10 km vom Projektperimeter entfernt auf 1098~m~ü.~M. (CH1903+) \parencite{swisstopoHFP1BEO5972026}. Dadurch können die aktuellen 
 Koordinaten der Punkte bestimmt werden, damit diese anschliessend als lokale Referenzstationen verwendet werden können.
 
-Die Zeitreihendarstellung des \gls{gdop} und der 3D-Residuen zur statischen Lösung weisen keine nennenswerten Ausreisser 
+Die Zeitreihendarstellung des \gls{gdop} und der 3D-Residuen zur statischen Lösung weisen keine groben Ausreisser 
 auf, weshalb die Messdaten nicht weiter manuell bereinigt werden. Für die Basislinienberechnung werden die präzisen Ephemeriden 
 des \gls{code} verwendet. Die ionosphärischen sowie die troposphärischen Korrekturen werden jeweils aus den 
 Messdaten geschätzt. Da die Dreifussjustierung mit einer defekten Justiervorrichtung erfolgte und der Fehler erst nach der 
@@ -129,7 +129,7 @@ Die resultierenden Abweichungen sind in Tabelle \ref{tab:abweichungen} dargestel
   \label{tab:abweichungen}
 \end{table}
 
-Die Lagekoordinaten verändern sich durch die Bereinigung nur geringfügig. In der Höhe gibt es nur im Punkt 6011 
+Die Lagekoordinaten verändern sich mit Ausnahme von 6011 durch die Bereinigung weniger als 0.5 mm. In der Höhe gibt es nur im Punkt 6011 
 grosse Differenzen (-84.5~mm). In diesem sind sehr hohe GDOP-Werte ersichtlich, weshalb  ein grösserer Teil der Messung 
 entfernt wurde, um die Koordinatenlösung bestmöglich zu verbessern.
 Trotz dieser umfangreichen Bereinigung weist die Messung weiterhin einen mittleren \gls{gdop} von 3.8 sowie Spitzenwerte von bis zu 7.4 auf.
@@ -272,7 +272,7 @@ feuchten, schlecht modellierbaren Teil. Je nach Elevationswinkel kann die Signal
 was sich stark auf die Positionsgenauigkeit auswirkt. In Infinity stehen fünf verschiedene Modi zur Modellierung der Troposphäre zur Verfügung.
 Die relevantesten sind «Berechnet» und «VMF mit GPT2-Modell», also die Vienna Mapping Function \parencite{boehmViennaMappingFunctions2004} mit dem
 Global Pressure and Temperature 2 Modell \parencite{laglerGPT2EmpiricalSlant2013} aus den Jahren 2004 und 2013. Die übrigen, namentlich: Essen und Froome (1951),
-Hopfield/Modifiziertes Hopfield (1969) und Saastamoinen (1972) sind ältere Modelle, welche einen Qualitätsverlust mit sich bringen.
+Hopfield/Modifiziertes Hopfield (1969) und Saastamoinen (1972) sind ältere Modellansätze, welche am Beispiel des Saastamoinen-Modells untersucht werden.
 Der automatische Modus von Infinity verwendet für Messungen von weniger als 90~min die Vienna Mapping Functions,
 für längere Messungen wird ein Troposphärenmodell aus den Messungen geschätzt. Dabei wird für jede berechnete Epoche 
 der \gls{ztd} mitgeschätzt \parencite{leica-geosystemsLeicaInfinity2026}.
