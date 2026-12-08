@@ -14,7 +14,7 @@ Laufzeitverzögerung und insbesondere der Einfluss der Troposphäre näher betra
 
 
 \subsection{Atmosphärische Laufzeitverzögerung}
-Vom Zeitpunkt des Aussendens bis zum Empfangen mit einem terrestrischen \acrshort{gnss}-Empfänger legt ein \acrshort{gnss}-Signal 
+Vom Zeitpunkt des Aussendens am Satellit bis zum Empfangen mit einem terrestrischen \acrshort{gnss}-Empfänger legt ein \acrshort{gnss}-Signal 
 rund 20'200~km Strecke zurück. Dabei durchquert es alle Schichten der Erdatmosphäre 
 sowie Teile des luftleeren Raumes, die sogenannte Exosphäre. Während diese vernachlässigbare Einflüsse auf 
 das Signal hat, wird es in der Ionosphäre und der Troposphäre stark beeinflusst. \parencite[S. 148]{dodelGPSNAVSTAR2009}
@@ -92,7 +92,7 @@ einem Meteoballon-Profil. Die örtliche Auflösung ist jedoch deutlich schlechte
 
 \begin{figure}[h!]
     \centering
-    \includegraphics[width=\textwidth]{radio_occultation.jpg}
+    \includegraphics[width=0.6\textwidth]{radio_occultation.jpg}
     \caption{Funktionsprinzip der GPS Radio Occultation. Abbildung aus \textcite{wareGPSSoundingAtmosphere1996}.}
     \label{fig:abb_radioocc}
 \end{figure}
@@ -100,15 +100,14 @@ einem Meteoballon-Profil. Die örtliche Auflösung ist jedoch deutlich schlechte
 \subsection{Mapping Functions}
 \label{sec:MappingFunctions}
 
-\gls{mf} rechnen die Zenitverzögerung anhand des Elevationswinkels in eine Schrägverzögerung um.
+\gls{mf} rechnen die Zenitverzögerung anhand des Elevationswinkels in eine temporale Schrägverzögerung um.
 Der hydrostatische und der feuchte Anteil werden dabei jeweils mit einer eigenen \gls{mf} multipliziert.
 Jede \gls{mf} ist als Kettenbruch aufgebaut und basiert auf den drei Koeffizienten $a$, $b$ und $c$.
 Diese hängen von den Integralen der Refraktivität der Atmosphäre und somit von deren Dicke ab. \parencite{landskronVMF3GPT3Refined2018}
 
 Vorläufer der \gls{vmf} sind die Mapping Functions von Niell, welche mit den Isobaric Mapping Functions erstmals Informationen aus Ray-Tracing durch Wettermodelle nutzten \parencite{landskronVMF3GPT3Refined2018}.
 Im Vergleich lieferte die Niell Mapping Function leicht ungenauere Zenitverzögerungen,
-insbesondere bei Elevationen unter $10^\circ$ und unter trockenen Bedingungen. \parencite{supartaGPSWaterVapor2011}
-
+insbesondere bei Elevationen unter $10^\circ$ und unter trockenen Bedingungen. \parencite{supartaGPSWaterVapor2011} 
 Die \gls{vmf} liefern je eine \gls{mf} für den hydrostatischen und den feuchten Anteil \parencite[S. 42-44]{aichinger-rosenbergerTroposphericDelayParameters2021}.
 \citeauthor{landskronVMF3GPT3Refined2018} leiten den Koeffizienten $a$ aus Ray-Tracing durch numerische Wettermodelle ab, während $b$ und $c$ empirisch bestimmt werden.
 Mit VMF3 wurden diese empirischen Koeffizienten überarbeitet. Bei $5^\circ$ Elevation verbessert VMF3 die Schrägverzögerung gegenüber VMF1 um 
@@ -120,3 +119,7 @@ Es verwendet dieselben Koeffizienten $b$ und $c$ und liefert $a$ als Gitterwerte
 sodass nur Zeit und Position benötigt werden.
 Es ist jedoch kaum genauer als GPT2 \parencite{laglerGPT2EmpiricalSlant2013}
 und weicht deutlich stärker vom Ray-Tracing ab als die diskreten \gls{vmf} \parencite{landskronVMF3GPT3Refined2018}.
+
+In aktueller Auswertesoftware wie Leica Infinity \parencite{leica-geosystemsLeicaInfinity2026} können unterschiedliche MF auf die Basislinienberechnung von 
+langstatischen GNSS-Messungen angewendet werden. Kapitel \ref{sec:ionosphäre} und \ref{sec:troposphäre} zeigen die in Leica Infinity implementierten Modelle 
+und deren Auswirkungen auf eine Basislinienberechnung am Beispiel der langstatischen GNSS-Messungen am Schwanderbärgli. 

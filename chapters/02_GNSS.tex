@@ -53,7 +53,7 @@ dienen. In einem zweiten Schritt werden Einflüsse unterschiedlicher Auswertestr
 Koordinaten der \acrshort{gnss}-Messungen untersucht.
 
 Die Berechnung aller Basislinien erfolgt in Leica Infinity (v5.1.0) \parencite{leica-geosystemsLeicaInfinity2026}. Die Deformationsmessung 
-Schwanderbärgli wird im Bezugssystem CH1903+ (\acrshort{lv95}/\acrshort{lhn95}) ausgewertet.
+Schwanderbärgli wird im Bezugssystem CH1903+ (\acrshort{lv95}/lokal orthometrisches LN02) ausgewertet.
 
 \subsubsection{Koordinatenberechnung GNSS Grundlagennetz}
 Da für die vier lokalen Referenzstationen nicht ausgeschlossen werden kann, dass sie von Deformationen betroffen sind, 
@@ -78,17 +78,26 @@ werden manuell bereinigt. Die Positionsresiduen und der \gls{gdop} der
 anderen Punkte sind unauffällig. Zur Berechnung werden die gleichen Einstellungen wie zur Berechnung der lokalen Referenzstationen 
 verwendet.
 
-Aus den Basislinien zu den drei lokalen Referenzstationen ergeben sich pro Punkt drei Koordinaten. Diese werden nach der Höhendifferenz 
+Wie Kapitel \ref{sec:refstation} zeigt, besteht eine Korrelation zwischen der lokalen Referenzstation und der resultierenden 
+Punkthöhe. \textcite{baseline2023} zeigen, dass für kurze (0-30~km) und mittlere (30-70~km) Basislinien keine signifikanten Unterschiede in den 
+troposphärischen Einflüssen bestehen. Entsprechend ist von den lagemässig sehr kurzen Basislinien (<~2~km) am Schwanderbärgli kein Einfluss aus der 
+Referenzstationslage auf die Punktkoordinaten zu erwarten. Die in Abbildung \ref{fig:boxplot_refstation} gezeigten Differenzen stammen somit aus 
+den Unterschieden in den Meereshöhen der lokalen Referenzstationen.
+Aus den Basislinien zu den drei lokalen Referenzstationen ergeben sich pro Punkt drei Koordinaten. Diese werden folglich nach der Höhendifferenz 
 des Punktes zur entsprechenden Basisstation linear gewichtet gemittelt, wobei die kleinste Höhendifferenz das höchste 
-Gewicht erhält. Die gemittelten Koordinaten werden ebenfalls wo nötig um den 
+Gewicht erhält. Dass eine lineare Gewichtung realistisch ist, zeigten \textcite{gpsalpin1998} anhand zwei GNSS-Messkampagnen im alpinen Raum.
+
+Die gemittelten Koordinaten werden ebenfalls wo nötig um den 
 Offset der Dreifusszentrierung korrigiert und anschliessend in ein .mes-File konvertiert. Es werden zwei Files erstellt, 
 eines mit ellipsoidischen Höhen zum Vergleich mit der \glsdisp{thb}{trigonometrischen Höhenbestimmung (THB)} und eines mit 
 orthometrischen Höhen zur Verwendung als Lagerungspunkte für die tachymetrischen Messungen. Die finalen Koordinaten 
 sind im Anhang \ref{subsec:definitive-koordinaten} beigelegt.
 
 \subsection{Untersuchung von GNSS-Einflüssen}
-Im folgenden Abschnitt werden unterschiedliche Einflüsse auf die \acrshort{gnss}-Messungen diskutiert und deren Auswirkungen 
-auf die \acrshort{gnss}-Messungen am Schwanderbärgli untersucht.
+Um die finale Auswertestrategie aus Kapitel \ref{sec:datenauswertung} festzulegen und mögliche Auswirkungen von Abweichungen davon 
+aufzuzeigen, werden einzelne Einflüsse detaillierter untersucht. 
+Der folgende Abschnitt diskutiert die Einflüsse und deren Auswirkungen 
+auf die \acrshort{gnss}-Messungen am Schwanderbärgli.
 
 \subsubsection{Bereinigung der Messungen}
 \label{sec:bereinigung_gnss}
@@ -147,7 +156,7 @@ Wie Abbildung \ref{fig:dop-basislinie-7000-6011} zeigt, treten die Spitzen nur k
 \subsubsection{Einfluss des Koordinatenbezugssystems}
 \label{sec:koordbezsys}
 Die Gebrauchshöhen des Landesnivellements 1902 (LN02) wurden ausschliesslich aus Nivellementmessungen berechnet, ohne die Lotabweichung oder lokale 
-Schwere zu korrigieren. Der neue Höhenreferenzrahmen 
+Schwere zu korrigieren. Der theoretische, neue Höhenreferenzrahmen 
 \gls{lhn95} hingegen basiert auf Nivellement-, \acrshort{gnss}- und Schweremessungen. Die  
 Lotabweichung und die lokale Schwere wurden korrigiert, woraus streng orthometrische Höhen resultieren. Während entlang 
 der Nivellementlinien die Differenzen zwischen \gls{ln02} und \gls{lhn95} wenige Millimeter betragen, können diese 
@@ -183,8 +192,8 @@ werden die Basislinien aller Verdichtungspunkte zu den vier lokalen Referenzstat
 Pro Punkt werden die vier Koordinaten gemittelt und die Höhendifferenz der einzelnen Koordinaten zum Mittel bestimmt. Aufgrund des 
 längeren Weges durch die Troposphäre werden tiefer gelegene GNSS-Punkte anders vom ZTD beeinflusst als Punkte höher oben. 
 Durch die grossen Höhenunterschiede innerhalb des Deformationsnetzes Schwanderbärgli sind somit Differenzen je nach Wahl der 
-lokalen Referenzstation zu erwarten. Diese sind über den Bereich von (\SIrange{672}{1224}{\metre}) verteilt, während sich die 
-Detailpunkte über (\SIrange{649}{1218}{\metre}) erstrecken.
+lokalen Referenzstation zu erwarten. Diese sind über den Bereich von \SIrange{672}{1224}{\metre} verteilt, während sich die 
+Detailpunkte über \SIrange{649}{1218}{\metre} erstrecken.
 Während in der Betrachtung der einzelnen Differenzen keine Systematik erkennbar ist, zeigt die Aufbereitung der Daten als Boxplot 
 in Abbildung \ref{fig:boxplot_refstation}, 
 dass es kleine Unterschiede gibt. Die Differenz zwischen der untersten und obersten Station beträgt aber gerade mal 2~mm, der 
@@ -208,7 +217,7 @@ Swisstopo in Abbildung~\ref{fig:abb-I95} zeigt.
 \begin{figure}[h!]
     \centering
     \includegraphics[width=\textwidth]{I95-Doku-triple.jpg}
-    \caption{Dokumentation der Ionosphäre gemäss I95 der Swisstopo}
+    \caption{Dokumentation der Ionosphäre an den Tagen 08/09/10.10.2026 (von rechts nach links) gemäss I95 der Swisstopo}
     \label{fig:abb-I95}
 \end{figure}
 
@@ -327,7 +336,7 @@ Abweichungen von bis zu einem halben Millimeter. In der Höhe ist das Modell um 
 Alle \acrshort{gnss}-Messungen werden zum Vergleich auch im \gls{ppp} Verfahren ausgewertet. Hierzu 
 wird der kanadische online-PPP-Dienst CSRS-PPP \parencite{governmentofcanadaPrecisePointPositioning2026} verwendet. 
 Die Berechnung wird als statischer Punkt im \gls{itrf} ausgeführt. 
-Die in ITRF2020 (2026.7) erhaltenen Koordinaten werden gemäss \textcite{lennstromUebungPPP40202026} in das \gls{chtrs95} transformiert.
+Die in ITRF2020 (2026.7) erhaltenen Koordinaten werden gemäss \textcite{transbezugssysteme2025} in das \gls{chtrs95} transformiert.
 CSRS-PPP verarbeitet nur Galileo, \gls{gps} und Glonass, Beidou-Satelliten werden nicht berechnet. Zur Modellierung 
 der Troposphäre nutzt CSRS-PPP VMF3 Grid-Werte \parencite{governmentofcanadaPrecisePointPositioning2026}. Diese beruhen auf tatsächlichen Meteobeobachtungen 
 während des Messzeitraums, aus welchen ein Raster von Korrekturwerten für die \gls{ztd} berechnet werden. Zudem schätzt die \acrshort{ppp}-Auswertung 
@@ -381,13 +390,50 @@ Der Vergleich mit den \acrshort{gnss}-Koordinaten aus der Basislinienberechnung 
 von 16~mm, mit einer maximalen Differenz von 45~mm im Punkt 6011. Diese resultieren aus der schlechten Messqualität 
 in 6011 (siehe Kapitel \ref{sec:bereinigung_gnss}). Um Einflüsse aus dem Geoidmodell zu vermeiden, wurde der Vergleich anhand 
 der ellipsoidischen Höhen durchgeführt. Die Abweichungen zeigen keine systematischen Effekte aufgrund der Lage oder Höhe 
-der einzelnen Punkte. Auch die Messdauer korreliert nicht mit den erhaltenen Abweichungen. 
+der einzelnen Punkte. Auch die Messdauer korreliert nicht mit den erhaltenen Abweichungen.
+
+\subsubsection{Übersicht der Einflüsse}
+\label{sec:uebersicht_einfluesse}
+Tabelle~\ref{tab:uebersicht_einfluesse} fasst die Grössenordnungen der untersuchten Einflüsse auf die
+\acrshort{gnss}-Koordinaten zusammen. Angegeben ist der Mittelwert sowie der grösste beobachtete Wert in Klammern. Die 
+Magnitude der Einflüsse bezieht sich auf die Auswertung der Daten am Schwanderbärgli und sind als Richtwerte zu verstehen. 
+Für andere Messanordnungen können die einzelnen Abweichungen stark variieren.
+
+\begin{table}[h!]
+    \centering
+    \caption{Übersicht der Grössenordnungen der untersuchten Einflüsse auf die \acrshort{gnss}-Koordinaten (2.5D) als Mittelwert (Maximalwert). 
+    Die Magnitude der Einflüsse bezieht sich auf das Projekt Schwanderbärgli und kann in anderen Anwendungen stark variieren. }
+    \label{tab:uebersicht_einfluesse}
+    \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X c c }
+        \toprule
+        \textbf{Einfluss} & \textbf{Vergleich} & \textbf{Lage [mm]} & \textbf{Höhe [mm]}  \\
+        \midrule
+        Bereinigung & bereinigt -- unbereinigt & 0.1 (3) & 0.5 (85)  \\
+        \rowcolor{lightgray}
+        Höhenbezugsrahmen & \gls{ln02} -- \gls{lhn95} & -- & 28 - 100  \\
+        VRS & HABG -- \gls{vrs} & 0 - 4 & 5 - 10  \\
+        \rowcolor{lightgray}
+        Referenzstationshöhe & $\leq$ 575 m Höhendifferenz & -- & 0 (12) \\
+        Ionosphärenmodell & Modelliert -- Berechnet & 5 (7) & 7 (17)  \\
+        \rowcolor{lightgray}
+        Troposphäre & Modelliert -- Berechnet & 0.3 (0.5) & 6 (14)  \\
+        \rowcolor{lightgray}
+        Auswerteverfahren & \acrshort{ppp} -- Basislinien & 6 (11) & 15 (45)  \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+Die grössten Einflüsse auf die Höhe ergeben sich aus der Wahl des Höhenbezugsrahmens sowie aus der Bereinigung
+schlechter Messungen (Punkt 6011). Die Modellierung von Ionosphäre und Troposphäre wirkt sich mit bis zu
+1--2~cm vor allem auf die Höhe aus, wobei die Ionosphärenmodelle zusätzlich systematische Lageverschiebungen
+von einigen Millimetern verursachen.
+
 
 \subsection{Trigonometrische Höhenbestimmung (THB)}
 Ziel der \gls{thb} war es, mögliche Abweichungen aus dem \gls{ztd} in den \acrshort{gnss}-Messungen korrigieren zu können. Hierzu wurden in den 
 früheren Messkampagnen zwei Strecken zwischen insgesamt vier \acrshort{gnss}-Punkten mittels \gls{thb} bestimmt. Aus den Differenzen der \acrshort{thb}- und der 
 \acrshort{gnss}-Höhenunterschiede wurde ein Höhenmassstab für die \acrshort{gnss}-Messungen bestimmt und an diesen angebracht. Daraus resultierten 
-Massstäbe von bis zu 300~ppm.
+Massstäbe von bis zu 300~ppm (Fredrik Lennström, mündlich im Oktober 2026).
 
 \begin{figure}[h!]
     \centering
@@ -502,7 +548,7 @@ Dies bringt den Vorteil, dass in \gls{lhn95} keine Spannungen aus der HTRANS auf
 weicht die erhaltene \acrshort{gnss}-Höhe des Höhenanschlusspunktes 9000 um 11~mm von der bisherigen Höhe ab. Von dieser ist  
 nicht dokumentiert, wie sie entstanden ist. Sie stimmt nicht mit jener der Swisstopo in \gls{ln02} überein und ein Vergleich mit derselben Höhe nach 
 \gls{lhn95} transformiert ist auch nicht aufschlussreich. Dadurch kann nicht abschliessend festgestellt werden, ob die Differenz aus der 
-\acrshort{gnss}-Messgenauigkeit oder von anderen (systematischen) Einflüssen stammt. Weiter werden die Höhen im Netz aber als Gebrauchshöhen
+\acrshort{gnss}-Messgenauigkeit oder von anderen (systematischen) Einflüssen stammt. Weiter werden die Höhen im Netz aber als Gebrauchshöhen (LN02)
 behandelt. Einzig in den TPS-Messungen und der \gls{thb} werden die Lotabweichung und Geoidundulation
 korrigiert. Somit ist das gesamte Netz mit ``\acrshort{ln02}-Eigenschaften'' auf der Höhe von \gls{lhn95} gelagert.
 
