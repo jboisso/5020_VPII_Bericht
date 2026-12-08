@@ -9,7 +9,7 @@ Das umgesetzte Monitoring besteht aus einer MS60 Totalstation als Sensor und Pub
 beziehungsweise Broker und einer Zeitreihendatenbank (InfluxDB Cloud \parencite{influxdatainfluxdbcloud2025}) als Subscriber. 
 Abbildung \ref{fig:Raspy-Pi-Dach} zeigt das Set-Up des Monitoringsystems auf dem Dach des FHNW Campus Muttenz. 
 
-\begin{figure}[h!]
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=\textwidth]{Raspy-Pi.jpg}
     \caption{Einrichten des Monitorings mit Tachymeter und Raspberry Pi auf dem Dach des Campus Muttenz.}
@@ -37,13 +37,13 @@ Aus der knapp 24~h Messung entstanden Zeitreihen von Koordinaten der Messpunkte.
 Messungen sowie systematische Einflüsse (Trends) oder zyklische Veränderungen bestimmt werden. Obwohl die gemessenen Punkte vorgängig 
 als unveränderlich angenommen werden, zeigt Abbildung \ref{fig:ZRA_roh} sehr grosse scheinbare Veränderungen der Punkte in der Lage 
 von bis zu 286~mm. In der Höhe ist lediglich ein Rauschen von <~10~mm ersichtlich.
-\begin{figure}[h!]
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=\textwidth]{Koord_roh.png}
     \caption{Zeitreihen der Rohdaten in Lage und Höhe. Gut erkennbar sind die Trends in der Lageverschiebung.}
     \label{fig:ZRA_roh}
 \end{figure}
-\begin{figure}[h!]
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=\textwidth]{Uebersichtsplan.jpg}
     \caption{Messanordnung und Deformationsvektoren der Lage. Gut erkennbar ist die Auswirkung der Teilkreisverschiebung.}
@@ -81,7 +81,7 @@ stationäre Zeitreihe zurückgeführt werden. Wie Abbildung \ref{fig:ZRA_korr} z
 Zeitreihe konstant. Saisonale (zyklische) Effekte sind keine ersichtlich. Das Bestimmtheitsmass der linearen Trends $R^2$ liegt im 
 Schnitt bei $R^2=0.992$ und zeigt, dass der Trend die vorhandene Streuung fast vollständig erklärt. 
 
-\begin{figure}[h!]
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=\textwidth]{Zeitreihe_Orig_Trend.png}
     \caption{Unbereinigte Zeitreihe (hell) und trendkorrigierte Zeitreihe (dunkel) pro Punkt. Gut ersichtlich ist die starke Korrelation 
@@ -95,7 +95,7 @@ $d=7$ berechnet. Somit entsteht beim Messintervall von 7.5~min eine Glättung ü
 zeigt deutliche Unterschiede zwischen den Glättungsalgorithmen. Obwohl beide dieselbe Breite verwenden, glättet der LOESS, durch 
 die höhere Gewichtung näherliegender Punkte, lokale Ausreisser weniger stark als der gleitende Durchschnitt. 
 
-\begin{figure}[h!]
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=\textwidth]{Zeitreihe_Trend_Glaett.png}
     \caption{Geglättete, trendkorrigierte Zeitreihen. Die LOESS-Glättung bildet kurzfristige Schwankungen deutlich besser ab.}

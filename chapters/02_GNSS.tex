@@ -8,7 +8,7 @@ durch einseitige Visuren ersetzt werden. Um dennoch eine genügend hohe Redundan
 erhalten, wird vermehrt auf \acrshort{gnss}-Messungen gesetzt. Nachfolgend ist die Auswertung der langstatischen GNSS-Messungen 
 der Epoche 2026 dokumentiert.
 
-\begin{figure}[h!]
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=\textwidth]{01_Netzübersicht_GNSS-v4.jpg}
     \caption{Netzübersicht der GNSS-Messungen Feldkurs 2026. In Grün die lokalen Referenzstationen, in Gelb die Verdichtungspunkte.}
@@ -31,7 +31,7 @@ die zeitliche Verteilung und Überlappungen der verschiedenen \acrshort{gnss}-St
 acht Leica GS18i Empfängern der \gls{fhnw} Muttenz. Die Messungen wurden in einem 15~s Intervall, ohne elevations- oder 
 \acrshort{dop}-abhängigen Cut-off aufgezeichnet. Die Daten werden als Rohdaten im Format .mdb abgespeichert.
 
-\begin{figure}[h!]
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=\textwidth]{GNSS_Zeitfenster.jpg}
     \caption{Zeitliche Einteilung der GNSS-Messungen 2026. Rot die Referenzstationen, blau die Verdichtungspunkte. 
@@ -109,7 +109,7 @@ Zudem wurden alle Messungen so bereinigt, dass nur Epochen berücksichtigt wurde
 Dies führt insgesamt zu einer höheren Anzahl fixierter Ambiguitäten und einer geringeren Streuung der Koordinatenlösungen. 
 Die resultierenden Abweichungen sind in Tabelle \ref{tab:abweichungen} dargestellt. 
 
-\begin{table}[h!]
+\begin{table}[htbp]
   \centering
   \caption{Abweichungen in den Koordinaten der Punkte nach der Bereinigung. Auffällig ist die hohe Differenz im Punkt 6011, welche 
   durch starke Abschattung und Multipath zu erklären ist.}
@@ -145,7 +145,7 @@ Trotz dieser umfangreichen Bereinigung weist die Messung weiterhin einen mittler
 Wie Abbildung \ref{fig:dop-basislinie-7000-6011} zeigt, treten die Spitzen nur kurzzeitig auf und sind auf Zeitfenster mit ungünstiger Satellitengeometrie zurückzuführen.
 
 
-\begin{figure}[h!]
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=\textwidth]{Basislinie_7000-6011.jpg}
     \caption{DOP-Verlauf der Basislinie 7000--6011. In rot-braun ist der GDOP dargestellt. Abbildung aus Leica Infinity 5.1.0.}
@@ -179,7 +179,7 @@ Da abgesehen von der HABG alle umliegenden Swipos-Referenzstationen > 40 km weit
 ausserhalb der vertikalen Projektausdehnung liegen, ist durch das Verwenden der \gls{vrs} keine Genauigkeitssteigerung zu 
 erwarten.
 
-\begin{figure}[h!]
+\begin{figure}[htbp]
   \centering
   \includegraphics[width=0.75\textwidth]{boxplot_refstation_hoehe.png}
   \caption{Höhenversatz (Median) der Punkte bei Referenzierung auf die jeweilige Referenzstation. Die Kreise zeigen Ausreisser. 
@@ -214,7 +214,7 @@ Verzögerungen auf die Messresultate hat.
 Grundsätzlich herrschte während der Messdauer geringe ionosphärische Aktivität, wie die I95 Dokumentation der 
 Swisstopo in Abbildung~\ref{fig:abb-I95} zeigt.
 
-\begin{figure}[h!]
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=\textwidth]{I95-Doku-triple.jpg}
     \caption{Dokumentation der Ionosphäre an den Tagen 08/09/10.10.2026 (von rechts nach links) gemäss I95 der Swisstopo}
@@ -344,7 +344,7 @@ immer auch den verbleibenden \acrshort{ztd}-Wert aus den Messdaten mit. Tabelle 
 \acrshort{ppp}-Berechnungen. Auffällig sind die erhöhten Werte bei den Punkten mit kürzerer Messdauer wie 6006 und 6010. Die lokalen 
 Referenzstationen hingegen weisen besonders in der Lage hohe Genauigkeiten von $ \leq $ 3~mm  auf.
 
-\begin{table}[h!]
+\begin{table}[htbp]
     \centering
     \caption{Standardabweichung der PPP-Berechnung und Differenzen zur definitiven Basislinienauswertung. In Fett sind die 
     Punkte mit > 40 h Messdauer.} 
@@ -399,7 +399,7 @@ Tabelle~\ref{tab:uebersicht_einfluesse} fasst die Grössenordnungen der untersuc
 Magnitude der Einflüsse bezieht sich auf die Auswertung der Daten am Schwanderbärgli und sind als Richtwerte zu verstehen. 
 Für andere Messanordnungen können die einzelnen Abweichungen stark variieren.
 
-\begin{table}[h!]
+\begin{table}[htbp]
     \centering
     \caption{Übersicht der Grössenordnungen der untersuchten Einflüsse auf die \acrshort{gnss}-Koordinaten (2.5D) als Mittelwert (Maximalwert). 
     Die Magnitude der Einflüsse bezieht sich auf das Projekt Schwanderbärgli und kann in anderen Anwendungen stark variieren. }
@@ -435,7 +435,7 @@ früheren Messkampagnen zwei Strecken zwischen insgesamt vier \acrshort{gnss}-Pu
 \acrshort{gnss}-Höhenunterschiede wurde ein Höhenmassstab für die \acrshort{gnss}-Messungen bestimmt und an diesen angebracht. Daraus resultierten 
 Massstäbe von bis zu 300~ppm (Fredrik Lennström, mündlich im Oktober 2026).
 
-\begin{figure}[h!]
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=\textwidth]{03_Trigo_Hoehe-small.jpg}
     \caption{Übersicht über die trigonometrische Höhenbestimmung und das geometrische Nivellement 
@@ -468,7 +468,7 @@ Tabelle \ref{tab:THB_Stdabw} zeigt die a priori- und empirischen Standardabweich
 Unterschiede zwischen a priori und a posteriori statistisch nicht signifikant sind. Alle Höhenunterschiede wurden achtfach in beiden 
 Lagen gegenseitig gemessen. Um der Korrelation zwischen den Sätzen Rechnung zu tragen, wurden die a priori Werte mit vier Sätzen berechnet.  
 
-\begin{table}[h]
+\begin{table}[htbp]
     \centering
     \caption{A priori und empirische Standardabweichungen aller THB Höhendifferenzen unter der Berücksichtigung, dass die Mehrfachmessungen 
     korreliert sind.}
@@ -511,7 +511,7 @@ Höhenunterschied und Differenz sichtbar.
 Erst der Vergleich der bereinigten und ausgeglichenen Höhendifferenzen zeigt eine Korrelation der Abweichungen 
 und der \acrshort{gnss}-Höhen (siehe Tabelle \ref{tab:THB_GNSS}).
 
-\begin{table}[h]
+\begin{table}[htbp]
     \centering
     \caption{Differenzen THB-GNSS Höhendifferenzen und die daraus resultierenden Höhenmassstäbe. Aufgeführt sind die Differenzen zu den 
     GNSS-Koordinaten aus der Basislinienberechnung (BL) und zur PPP-Berechnung (PPP).}
