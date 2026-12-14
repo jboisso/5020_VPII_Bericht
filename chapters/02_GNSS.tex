@@ -138,17 +138,15 @@ Die resultierenden Abweichungen sind in Tabelle \ref{tab:abweichungen} dargestel
   \label{tab:abweichungen}
 \end{table}
 
-Die Lagekoordinaten verändern sich mit Ausnahme von 6011 durch die Bereinigung weniger als 0.5 mm. In der Höhe gibt es nur im Punkt 6011 
-grosse Differenzen (-84.5~mm). In diesem sind sehr hohe GDOP-Werte ersichtlich, weshalb  ein grösserer Teil der Messung 
-entfernt wurde, um die Koordinatenlösung bestmöglich zu verbessern.
-Trotz dieser umfangreichen Bereinigung weist die Messung weiterhin einen mittleren \gls{gdop} von 3.8 sowie Spitzenwerte von bis zu 7.4 auf.
-Wie Abbildung \ref{fig:dop-basislinie-7000-6011} zeigt, treten die Spitzen nur kurzzeitig auf und sind auf Zeitfenster mit ungünstiger Satellitengeometrie zurückzuführen.
+Die Lagekoordinaten verändern sich mit Ausnahme von 6011 durch die Bereinigung um weniger als 0.5~mm. In der Höhe gibt es nur im Punkt 6011 grosse Differenzen (-84.5~mm).
+In diesem Punkt sind sehr hohe GDOP-Werte ersichtlich, weshalb ein grösserer Teil der Messung entfernt wurde, um die Koordinatenlösung bestmöglich zu verbessern.
+Trotz dieser umfangreichen Bereinigung weist die Messung weiterhin einen mittleren \gls{gdop} von 3.8 sowie Spitzenwerte von bis zu 7.6 auf.
+Wie Abbildung~\ref{fig:dop-basislinie-7000-6011} zeigt, treten die markierten Spitzen nur kurzzeitig auf und sind auf Zeitfenster mit ungünstiger Satellitengeometrie zurückzuführen.
 
-
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{Basislinie_7000-6011.jpg}
-    \caption{DOP-Verlauf der Basislinie 7000--6011. In rot-braun ist der GDOP dargestellt. Abbildung aus Leica Infinity 5.1.0.}
+    \includegraphics[width=\textwidth]{Basislinie_7000-6011.png}
+    \caption{DOP-Verlauf der Basislinie 7000--6011. In Rotbraun ist der GDOP dargestellt, die Kreise markieren die kurzzeitigen GDOP-Spitzen. Abbildung aus Leica Infinity 5.1.0, ergänzt.}
     \label{fig:dop-basislinie-7000-6011}
 \end{figure}
 
@@ -207,7 +205,7 @@ den freisten Skyplot auf, was sich in der kleineren Streuung zeigt.
 Da die Ionosphäre ein dispersives Medium ist, kann die ionosphärische Laufzeitverzögerung durch die unterschiedliche
 Beeinflussung der Signale (z.B. L1 und L2) eliminiert werden. Dies ist nur möglich, wenn mit Mehrfrequenzempfängern
 gemessen wird. Leica Infinity eliminiert die ionosphärischen Einflüsse für Mehrfrequenzmessungen mit > 45~min Messdauer über ein 
-aus den Messungen berechnetes Modell. Alternativ können vordefinierte Ionosphärenmodelle verwendet werden. 
+aus den Messungen berechnetes Modell. Alternativ können vordefinierte Ionosphärenmodelle verwendet werden (siehe Anhang \ref{subsec:screenshots-infinity}). 
 Im Prozess der Auswertung wird untersucht, wie viel Einfluss die unterschiedliche Modellierung der ionosphärischen
 Verzögerungen auf die Messresultate hat.
 
@@ -278,7 +276,7 @@ wird dieses als genauestes betrachtet und für die weiteren Auswertungen verwend
 Die Troposphäre ist kein dispersives Medium, weshalb Einflüsse nicht mit Mehrfrequenzempfängern eliminiert werden können.
 Wie in Kapitel~\ref{sec:literaturrecherche} beschrieben, besteht die Troposphäre aus einem hydrostatischen, gut modellierbaren und einem
 feuchten, schlecht modellierbaren Teil. Je nach Elevationswinkel kann die Signalverzögerung mehrere Meter betragen,
-was sich stark auf die Positionsgenauigkeit auswirkt. In Infinity stehen fünf verschiedene Modi zur Modellierung der Troposphäre zur Verfügung.
+was sich stark auf die Positionsgenauigkeit auswirkt. In Infinity stehen fünf verschiedene Modi zur Modellierung der Troposphäre zur Verfügung (siehe Anhang \ref{subsec:screenshots-infinity}).
 Die relevantesten sind «Berechnet» und «VMF mit GPT2-Modell», also die Vienna Mapping Function \parencite{boehmViennaMappingFunctions2004} mit dem
 Global Pressure and Temperature 2 Modell \parencite{laglerGPT2EmpiricalSlant2013} aus den Jahren 2004 und 2013. Die übrigen, namentlich: Essen und Froome (1951),
 Hopfield/Modifiziertes Hopfield (1969) und Saastamoinen (1972) sind ältere Modellansätze, welche am Beispiel des Saastamoinen-Modells untersucht werden.
